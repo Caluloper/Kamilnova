@@ -1,6 +1,6 @@
 <?php
 
-if(isset($_POST['producto'])) {
+if (isset($_POST['producto'])) {
 
     $nombre = $_POST['nombre'];
 
@@ -10,76 +10,66 @@ if(isset($_POST['producto'])) {
 
     $mensaje = $_POST['mensaje'];
 
-    $confirmar=0;
+    $confirmar = 0;
 
 
 
-    if(empty($nombre)){
+    if (empty($nombre)) {
 
         echo " <label class='errores'> * El campo nombre no puede estar vacio <br /> </label> ";
 
         $confirmar++;
-
-    }else{
+    } else {
 
         $string_exp = "/^[A-Za-z .'-]+$/";
 
-        if(!preg_match($string_exp,$nombre)) {
+        if (!preg_match($string_exp, $nombre)) {
 
-          echo"<label class='errores'>*El campo nombre: <strong class='error_negro'>"  . $nombre ."</strong> no es valido <br /> </label>";
+            echo "<label class='errores'>*El campo nombre: <strong class='error_negro'>"  . $nombre . "</strong> no es valido <br /> </label>";
 
-          $confirmar++;
-
+            $confirmar++;
         }
-
     }
 
 
-    if(empty($correo)){
+    if (empty($correo)) {
 
         echo " <label class='errores'> * El campo correo no puede estar vacio<br /> </label>";
 
         $confirmar++;
-
-    }else{
+    } else {
 
         $email_exp = '/^[A-Za-z0-9._%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4}$/';
 
-        if(!preg_match($email_exp,$correo)) {
+        if (!preg_match($email_exp, $correo)) {
 
-          echo "<label class='errores'>* El correo : <strong class='error_negro'>"  . $correo ."</strong> no es valido <br /> </label>";
+            echo "<label class='errores'>* El correo : <strong class='error_negro'>"  . $correo . "</strong> no es valido <br /> </label>";
 
-          $confirmar++;
-
+            $confirmar++;
         }
-
     }
 
-    if(empty($telefono)){
+    if (empty($telefono)) {
 
         echo " <label class='errores'>* Agregar numero de teléfono <br /> </label>";
+    } else {
 
-    }else{
+        if (!is_numeric($telefono)) {
 
-        if(!is_numeric($telefono)){
-
-            echo " <label class='errores'>* El numero : <strong class='error_negro'>"  . $telefono ."</strong> no es válido<br /> </label>";        
-
+            echo " <label class='errores'>* El numero : <strong class='error_negro'>"  . $telefono . "</strong> no es válido<br /> </label>";
         }
-
     }
 
-    if(empty($mensaje)){
+    if (empty($mensaje)) {
 
         echo " <label class='errores'> * Agregue un Mensaje<br /> </label>";
 
         $confirmar++;
-
     }
 
-    if($confirmar==0){
+    if ($confirmar == 0) {
 
-        echo'
+        echo '
 
         <script type="text/javascript">
 
@@ -89,38 +79,31 @@ if(isset($_POST['producto'])) {
 
         $destino = "kamilnova03@gmail.com";
 
-        $asunto = "Mensaje enviado desde la pagina web kamilnova.com";  
+        $asunto = "Mensaje enviado desde la pagina web kamilnova.com";
 
-        
 
-        $mensaje = 
 
-        "Nombre: " . $nombre . "\n \n" .
+        $mensaje =
 
-        "Correo: " . $correo . "\n \n".
+            "Nombre: " . $nombre . "\n \n" .
 
-        "Teléfono: " . $telefono . "\n \n" .
+            "Correo: " . $correo . "\n \n" .
 
-        "Comentario: " . $mensaje . "\n \n";
+            "Teléfono: " . $telefono . "\n \n" .
+
+            "Comentario: " . $mensaje . "\n \n";
 
 
 
         mail($destino, $asunto, $mensaje);
+    } else {
 
-        
-
-    }else{
-
-        echo'
+        echo '
 
         <script type="text/javascript">
 
         alert("Error al enviar, verifique los datos."); 
 
         </script>';
-
     }
-
 }
-
-?>

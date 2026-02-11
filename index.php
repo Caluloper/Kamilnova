@@ -1,108 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@200;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"
-    integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
-    <script src="js/slider_index.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css">
+    <link rel="stylesheet" href="css/estilos-root.css">
     <link rel="stylesheet" href="css/estilos-index.css">
-   
+    <link rel="stylesheet" href="css/estilos-menu.css">
+    <link rel="stylesheet" href="css/estilos-footer.css">
+    <link rel="icon" href="img/icon/logo-kamilnova.png" type="image/png">
     <title>Kamilnova</title>
 </head>
+
 <body>
-    
-<?php 
+    <?php
     require_once 'menu.php';
-?> 
+    require_once 'data/index-data.php';
+    ?>
 
-    <div class="slider_index">
-        <img src="" id="imagen">
-        <div class="slogan">
-            <h1>Gestores Ambientales Internacionales e Importadores de Insumos Agrícolas</h1>
-        </div>
-    </div>
-
-
-    <div class="grid-nosotros">
-        <div class="nosotros">
-            <div class="nosotros-titulo">
-                <p>NOSOTROS</p>
+    <main class="page">
+        <section class="hero">
+            <img class="hero-image" src="<?= htmlspecialchars($heroData['imagen']) ?>" alt="Acuario">
+            <div class="hero-overlay">
+                <h1><?= $heroData['titulo'] ?></h1>
             </div>
-            <div class="nosotros-texto">
-                <p>
-En 2019 en la ciudad de Guayaquil nace la empresa de KAMILNOVA S.A. cuya actividad comercial se basa en la exportación de aceite usado de cocina para biodiesel y la comercialización de productos de consumo masivo.
-		</p>
+        </section>
+
+        <div class="section-title">Sobre Nosotros</div>
+        <section class="about-section">
+            <p><?= htmlspecialchars($aboutData['texto']) ?></p>
+            <a class="btn" href="<?= htmlspecialchars($aboutData['link']) ?>">Ver más</a>
+        </section>
+
+        <div class="section-title">Productos</div>
+        <section class="products-section">
+            <div class="products-grid">
+                <?php foreach ($productosDestacados as $producto): ?>
+                    <div class="product-card">
+                        <img src="<?= htmlspecialchars($producto['imagen']) ?>" alt="<?= htmlspecialchars($producto['nombre']) ?>">
+                        <p><?= htmlspecialchars($producto['nombre']) ?></p>
+                    </div>
+                <?php endforeach; ?>
             </div>
-            <div class="nosotros-boton">
-                <a href="nosotros.php">Ver más</a>
-            </div>
-        </div>
-    </div>
+            <a class="btn" href="productos.php">Ver productos</a>
+        </section>
+    </main>
 
+    <?php require_once 'footer.php'; ?>
 
-    <div class="grid-productos">
-        <div class="productos">
-            <div class="productos-titulo">
-                <p>PRODUCTOS</p>
-            </div>
-            <div class="mani">
-                <img src="img/productos/p-mani.png" alt="">
-                <p>MANÍ</p>
-            </div>
-            <div class="cafe">
-                <img src="img/productos/p-cafe.png" alt="">
-                <p>CAFÉ</p>
-            </div>
-            <div class="lenteja">
-                <img src="img/productos/p-lenteja.png" alt="">
-                <p>LENTEJA</p>
-            </div>
-
-            <div class="producto-ver-mas">
-                <a href="productos.php">Ver más</a>
-            </div>
-
-
-        </div>
-    </div>
-
-
-    <div class="grid-distribuimos">
-        <div class="distribuimos">
-            <div class="distribuimos-titulo">
-                <p>DISTRIBUIMOS</p>
-            </div>
-            <div class="dulce-higo">
-                <img src="img/productos/higo.png" alt="">
-              
-            </div>
-            <div class="durazno">
-                <img src="img/productos/durazno.png" alt="">
-               
-            </div>
-            <div class="mermelada">
-                <img src="img/productos/mermelada_pina.png" alt="">
-                
-            </div>
-
-            <div class="distribuimos-ver-mas">
-                <a href="https://www.dlaury.com">Ver más</a>
-            </div>
-
-
-        </div>
-    </div>
-
-
-    <?php 
-        require_once 'footer.php';
-    ?> 
-
-
+    <script src="js/jquery-3.5.1.min.js"></script>
+    <script src="js/scroll.js"></script>
 </body>
+
 </html>
-
-
-

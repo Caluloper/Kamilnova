@@ -1,75 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@200;400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css">
+    <link rel="stylesheet" href="css/estilos-root.css">
     <link rel="stylesheet" href="css/estilos-nosotros.css">
-    <title>Nosotros</title>
+    <link rel="stylesheet" href="css/estilos-menu.css">
+    <link rel="stylesheet" href="css/estilos-footer.css">
+    <link rel="icon" href="img/icon/logo-kamilnova.png" type="image/png">
+    <title>Sobre Nosotros - Kamilnova</title>
 </head>
+
 <body>
-
-
-<?php 
+    <?php
     require_once 'menu.php';
-?> 
+    require_once 'data/nosotros-data.php';
+    require_once 'components/about-card.php';
+    ?>
 
-    <div class="slider_img">
-        <div class="slider_texto">
-            <p>Nosotros</p>
-        </div>
-    </div>
+    <main class="page">
+        <?php renderAboutCard($mision['titulo'], $mision['texto']); ?>
+        <?php renderAboutCard($vision['titulo'], $vision['texto']); ?>
+        <?php renderValuesCard($valores); ?>
+    </main>
 
-    <div class="mision">
-        <h6 class="mision-hijo-uno">MISIÓN</h6>
-        <P class="mision-hijo-dos">
-            
-Satisfacer a nuestros clientes con la mayor variedad de productos y alimentos de consumo masivo, ofrecer un servicio diferenciado, generar con el mejor talento humano la rentabilidad esperada en beneficio de todos, que nos permita mantener y mejorar cada día la calidad de servicio.
-        </P>
-    </div>
+    <?php require_once 'footer.php'; ?>
 
-    <div class="vision">
-        <h6 class="vision-hijo-uno">VISIÓN</h6>
-        <P class="vision-hijo-dos">
-Ser una Empresa líder de productos consumo masivo, con un excelente nivel de servicio a nuestros clientes; permitiéndonos así, sostener un alto grado de responsabilidad social y comercial que nos garantice crecimiento constante, con el fin de mantener y alcanzar nuevas líneas.
-        </P>
-    </div>
-
-
-    <div class="valores">
-        <div class="titulo-valores">
-            <p>NUESTROS VALORES</p>
-        </div>
-        <div class="excelencia">
-            <p>Excelencia</p>
-            <img src="img/icon/excelencia.png" alt="">                            
-        </div>
-
-        <div class="competitividad">
-            <p>Competitividad</p>
-            <img src="img/icon/competitividad.png" alt="">            
-        </div>
-
-        <div class="innovacion">
-            <p>Innovación</p>
-            <img src="img/icon/innovacion.png" alt="">
-        </div>
-
-        <div class="trabajo-equipo">
-            <p>Trabajo en equipo</p>
-            <img src="img/icon/trabajo-equipo.png" alt="">
-        </div>
-
-        <div class="responsabilidad">
-            <p>Responsabilidad</p>
-            <img src="img/icon/responsabilidad.png" alt="">
-        </div>
-    </div>
-
-
-    <?php 
-    require_once 'footer.php';
-?> 
-
+    <script src="js/jquery-3.5.1.min.js"></script>
+    <script src="js/scroll.js"></script>
 </body>
+
 </html>

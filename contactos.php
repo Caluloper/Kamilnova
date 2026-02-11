@@ -1,105 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@200;400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css">
+    <link rel="stylesheet" href="css/estilos-root.css">
     <link rel="stylesheet" href="css/estilos-contactos.css">
-  
-    <title>Contactos</title>
+    <link rel="stylesheet" href="css/estilos-menu.css">
+    <link rel="stylesheet" href="css/estilos-footer.css">
+    <link rel="icon" href="img/icon/logo-kamilnova.png" type="image/png">
+    <title>Contacto - Kamilnova</title>
 </head>
+
 <body>
-<?php 
+    <?php
     require_once 'menu.php';
-?> 
+    require_once 'data/contacto-data.php';
+    require_once 'components/contact-info.php';
+    ?>
 
-    <div class="slider_img">
-        <div class="slider_texto">
-            <p>Contactos</p>
-        </div>
-    </div>
-
-
-    <div class="grid-contactos">
-
-        <div class="contactos"> 
-            <div class="direccion">
-                <div class="direccion-titulo">
-                    <p>Dirección:</p>
-                </div>
-                <div class="direccion-lugar">
-                    <li>COOP. LAS ROCAS MZ489 S6 </li>
-                    <li>Guayaquil, Guayas </li>
-                    <li>Ecuador 090507</li>
+    <main class="page">
+        <section class="contact-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Información de Contacto</h2>
+                    <?php foreach ($contactInfo as $info): ?>
+                        <?php renderContactInfoItem($info['icono'], $info['titulo'], $info['lineas']); ?>
+                    <?php endforeach; ?>
+                    <?php renderSocialLinks($redesSociales); ?>
                 </div>
 
-            </div>
-    
-            <div class="correo">
-                <div class="correo-titulo">
-                    <p>Correos:</p>
-                </div>
-                <div class="correo-lugar">
-                    <li>kamilnova03@gmail.com</li>
-                    <li>gerencia@kamilnova.com</li>
-                </div>
-            </div>
-    
-            <div class="telefonos">
-                <div class="telefonos-titulo">
-                    <p>Teléfonos:</p>
-                </div>
-                <div class="telefonos-lugar">
-                    <li>(+593) 984580209</li>
-                    <li>(+593) 999430808</li>
+                <div class="contact-form">
+                    <h2>Envíanos un mensaje</h2>
+                    <form action="form-contacto.php" method="POST">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="correo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar mensaje</button>
+                    </form>
                 </div>
             </div>
-    
-    
-    
-    
-    
-    
-        </div>
+        </section>
 
-        <div class="formulario">
-            <form action=""  method="POST">
+        <?php renderMapSection($ubicacion); ?>
+    </main>
 
-                  <p>MÁS INFORMACIÓN</p>
-    
-                  <h5>Datos:</h5>
-    
-                  <input class="nombre-persona" name="nombre" type="text" placeholder="Nombres">
+    <?php require_once 'footer.php'; ?>
 
-                  <input class="correo-producto" name="correo" type="email" placeholder="Correo">
-    
-                  <input class="telefono-producto" name="telefono" type="text" placeholder="Teléfono">
-    
-                  <textarea class="textarea-producto" name="mensaje" type="text" placeholder="Mensaje"></textarea>
-    
-                  <input class="boton-producto-form" name="producto" type="submit" value="Enviar" id="enviar">
-                
-                  <br>
-                  <?php 
-        require_once 'form-contacto.php';
-        
-        ?> 
-
-                </form>
-        </div>
-
-        <div class="mapa-gye">
-            <p>Ubicación Guayaquil</p>
-            <div class="maps-gye">           
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.014472418516!2d-79.92485678524486!3d-2.1481456984341483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMsKwMDgnNTMuMyJTIDc5wrA1NScyMS42Ilc!5e0!3m2!1ses!2sec!4v1602794131483!5m2!1ses!2sec" width="100%" height="250" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
-             </div>
-        </div>
-    </div>
-
-    <?php 
-    require_once 'footer.php';
-    ?> 
-
-    
+    <script src="js/jquery-3.5.1.min.js"></script>
+    <script src="js/scroll.js"></script>
 </body>
+
 </html>
