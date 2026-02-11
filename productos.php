@@ -22,7 +22,10 @@
     require_once 'data/productos-data.php';
     require_once 'components/product-card.php';
 
-    // Calcular paginación
+    /**
+     * Cálculo de paginación
+     * Determina el total de páginas basado en la cantidad de productos
+     */
     $totalProductos = count($productos);
     $totalPaginas = ceil($totalProductos / $productosPorPagina);
     ?>

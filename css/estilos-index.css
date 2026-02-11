@@ -1,16 +1,18 @@
-﻿/* ============================================
-   ESTILOS DE LA PAGINA PRINCIPAL - KAMILNOVA
-   ============================================ */
+﻿/* 
+   PÁGINA PRINCIPAL - ESTILOS GENERALES
+   Define la estructura base y espaciado para la página principal
+ */
 
-/* Compensar header fijo */
+/* Compensa el altura del header fijo para evitar que el contenido se superponga */
 main.page {
   width: 100%;
   padding-top: var(--header-height, 7rem);
 }
 
-/* ============================================
-   HERO SECTION
-   ============================================ */
+/* 
+   SECCIÓN HERO
+   Imagen de portada con overlay y efecto visual de zoom en hover
+ */
 .hero {
   position: relative;
   width: 100%;
@@ -18,6 +20,7 @@ main.page {
   overflow: hidden;
 }
 
+/* Imagen que cubre el área completa con transición suave de zoom */
 .hero-image {
   width: 100%;
   height: 100%;
@@ -29,6 +32,7 @@ main.page {
   transform: scale(1.05);
 }
 
+/* Overlay oscuro que mejora legibilidad del texto sobre la imagen */
 .hero-overlay {
   position: absolute;
   top: 0;
@@ -60,9 +64,10 @@ main.page {
   animation: slideUp 1s ease-out;
 }
 
-/* ============================================
-   TITULOS DE SECCION
-   ============================================ */
+/* 
+   TÍTULOS DE SECCIÓN
+   Encabezados con fondo turquesa distintivo que separan secciones principales
+ */
 .section-title {
   width: 100%;
   padding: 1.5rem 0;
@@ -74,9 +79,10 @@ main.page {
   letter-spacing: 0.025em;
 }
 
-/* ============================================
-   SECCION SOBRE NOSOTROS
-   ============================================ */
+/* 
+   SECCIÓN SOBRE NOSOTROS
+   Presenta información corporativa con gradiente de verdes y contenido centrado
+ */
 .about-section {
   background: linear-gradient(
     135deg,
@@ -100,9 +106,10 @@ main.page {
   animation: fadeIn 1s ease-out;
 }
 
-/* ============================================
-   SECCION PRODUCTOS
-   ============================================ */
+/* 
+   SECCIÓN PRODUCTOS
+   Grid de productos con tarjetas interactivas y efectos de elevación en hover
+ */
 .products-section {
   background: var(--color-turquesa-500, #099396);
   padding: 3.5rem 2rem;
@@ -112,6 +119,7 @@ main.page {
   gap: 2.5rem;
 }
 
+/* Grid de 3 columnas para distribuir productos de forma equitativa */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -120,6 +128,10 @@ main.page {
   width: 100%;
 }
 
+/* 
+   Tarjeta de producto con efecto de elevación y sombra suave
+   Incluye transición suave para interactividad mejorada
+ */
 .product-card {
   display: flex;
   flex-direction: column;
@@ -133,11 +145,13 @@ main.page {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
+/* Efecto de elevación y ampliación al pasar el cursor */
 .product-card:hover {
   transform: translateY(-10px) scale(1.02);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
+/* Imagen del producto con transición de escala suave */
 .product-card img {
   width: 100%;
   max-width: 14rem;
@@ -157,9 +171,10 @@ main.page {
   text-align: center;
 }
 
-/* ============================================
+/* 
    BOTONES
-   ============================================ */
+   Estilos principales y variaciones de botones para llamadas a acción
+ */
 .btn {
   background: var(--color-crema-50, #fbf8f0);
   color: var(--color-turquesa-900, #033132);
@@ -188,7 +203,7 @@ main.page {
   transform: translateY(-1px);
 }
 
-/* Boton secundario */
+/* Variante secundaria del botón con bordes y fondo transparente */
 .btn-secondary {
   background: transparent;
   color: var(--color-crema-50, #fbf8f0);
@@ -200,9 +215,10 @@ main.page {
   color: var(--color-turquesa-900, #033132);
 }
 
-/* ============================================
-   RESPONSIVE - TABLET
-   ============================================ */
+/* 
+   RESPONSIVE - TABLET (hasta 768px)
+   Ajustes de layout y tipografía para dispositivos de tamaño medio
+ */
 @media only screen and (max-width: 768px) {
   main.page {
     padding-top: 5rem;
@@ -243,9 +259,10 @@ main.page {
   }
 }
 
-/* ============================================
-   RESPONSIVE - MOBILE
-   ============================================ */
+/* 
+   RESPONSIVE - MOBILE (hasta 480px)
+   Optimización completa de layout y tamaños para pantallas pequeñas
+ */
 @media only screen and (max-width: 480px) {
   main.page {
     padding-top: 4rem;

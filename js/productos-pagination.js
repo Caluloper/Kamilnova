@@ -1,6 +1,7 @@
 /**
- * PAGINACION DE PRODUCTOS - KAMILNOVA
- * Maneja la navegación entre páginas de productos
+ * PAGINACIÓN DE PRODUCTOS
+ * Sistema de navegación entre páginas de catálogo
+ * Incluye paginación numérica, botones siguiente/anterior y navegación por teclado
  */
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -11,17 +12,20 @@ document.addEventListener('DOMContentLoaded', function() {
     const totalPages = productPages.length;
     let currentPage = 1;
     
-    // Función para cambiar de página
+    /**
+     * Cambiar página de productos
+     * @param {number} pageNumber - Número de página a mostrar
+     */
     function switchPage(pageNumber) {
         if (pageNumber < 1 || pageNumber > totalPages) return;
         
         currentPage = pageNumber;
         
-        // Remover clase active de todos los botones y páginas
+        /* Remover clase active de todos los elementos */
         pageButtons.forEach(btn => btn.classList.remove('active'));
         productPages.forEach(page => page.classList.remove('active'));
         
-        // Agregar clase active al botón y página seleccionados
+        /* Establecer nueva página como activa */
         const selectedButton = document.querySelector(`.page-btn[data-page="${pageNumber}"]`);
         const selectedPage = document.querySelector(`.products-page[data-page="${pageNumber}"]`);
         
@@ -32,14 +36,16 @@ document.addEventListener('DOMContentLoaded', function() {
             selectedPage.classList.add('active');
         }
         
-        // Scroll suave hacia arriba del catálogo
+        /* Scroll suave hacia la sección de catálogo */
         document.querySelector('.products-catalog').scrollIntoView({
             behavior: 'smooth',
             block: 'start'
         });
     }
     
-    // Event listeners para los botones de paginación numéricos
+    /**
+     * Listeners para botones de página numérica
+     */
     pageButtons.forEach(button => {
         button.addEventListener('click', function() {
             const pageNumber = parseInt(this.getAttribute('data-page'));
@@ -47,31 +53,37 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Event listener para botón "Siguiente"
+    /**
+     * Listener para botón "Siguiente"
+     */
     if (nextButton) {
         nextButton.addEventListener('click', function() {
             if (currentPage < totalPages) {
                 switchPage(currentPage + 1);
             } else {
-                // Volver a la primera página si estamos en la última
+                /* Circular: volver a primera página */
                 switchPage(1);
             }
         });
     }
     
-    // Event listener para botón "Anterior"
+    /**
+     * Listener para botón "Anterior"
+     */
     if (prevButton) {
         prevButton.addEventListener('click', function() {
             if (currentPage > 1) {
                 switchPage(currentPage - 1);
             } else {
-                // Ir a la última página si estamos en la primera
+                /* Circular: ir a última página */
                 switchPage(totalPages);
             }
         });
     }
     
-    // Navegación con teclado (flechas izquierda/derecha)
+    /**
+     * Navegación con teclado - Flechas izquierda/derecha
+     */
     document.addEventListener('keydown', function(e) {
         if (e.key === 'ArrowRight' && currentPage < totalPages) {
             switchPage(currentPage + 1);

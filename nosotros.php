@@ -1,3 +1,9 @@
+<?php
+/**
+ * PÁGINA SOBRE NOSOTROS
+ * Información corporativa con misión, visión y valores de la empresa
+ */
+?>
 <!DOCTYPE html>
 <html lang="es">
 

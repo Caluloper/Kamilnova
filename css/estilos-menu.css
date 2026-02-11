@@ -1,6 +1,7 @@
-﻿/* ============================================
-   ESTILOS DEL HEADER Y NAVEGACION - KAMILNOVA
-   ============================================ */
+﻿/* 
+   HEADER Y NAVEGACIÓN
+   Barra de navegación fija con menú responsivo y botón hamburguesa
+ */
 
 :root {
   /* Layout */
@@ -42,7 +43,7 @@ header.site-header {
   margin-left: -5rem;
 }
 
-/* BOTON HAMBURGUESA */
+/* Botón hamburguesa - Visible en dispositivos móviles */
 header label,
 header .btn-menu {
   display: none;
@@ -66,7 +67,7 @@ header label i {
   display: none;
 }
 
-/* LOGO */
+/* Logo con efecto de escala al pasar el cursor */
 .logo {
   display: flex;
   align-items: center;
@@ -83,7 +84,7 @@ header .logo img {
   object-fit: contain;
 }
 
-/* MENU DE NAVEGACION */
+/* Menú de navegación principal */
 .menu {
   display: flex;
   align-items: center;
@@ -135,7 +136,7 @@ header .logo img {
   width: 100%;
 }
 
-/* Estado activo */
+/* Estado activo del enlace de navegación */
 .menu li a.active {
   color: var(--color-turquesa-400, #0cc9cd);
 }
@@ -144,9 +145,10 @@ header .logo img {
   width: 100%;
 }
 
-/* ============================================
-   RESPONSIVE - TABLET
-   ============================================ */
+/* 
+   RESPONSIVE - TABLET (hasta 768px)
+   Menú se convierte a hamburguesa con navegación vertical
+ */
 @media only screen and (max-width: 768px) {
   :root {
     --header-height: 4rem;

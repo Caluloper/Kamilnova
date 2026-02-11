@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Datos de la página principal - Kamilnova
+ * PÁGINA PRINCIPAL - DATOS
+ * Información del hero, sección de bienvenida y productos destacados
  */
 
 $heroData = [

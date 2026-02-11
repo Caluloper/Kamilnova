@@ -1,12 +1,12 @@
-﻿/* ============================================
-   ESTILOS DE LA PAGINA DE CONTACTO - KAMILNOVA
-   ============================================ */
+﻿/* 
+   P\u00c1GINA DE CONTACTO
+   Secci\u00f3n de contacto con formulario e informaci\u00f3n de empresa\n */
 
 main.page {
   padding-top: var(--header-height, 7rem);
 }
 
-/* Seccion de contacto */
+/* Contenedor principal de contacto con gradiente verde */
 .contact-section {
   background: linear-gradient(
     135deg,

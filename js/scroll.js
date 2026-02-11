@@ -1,4 +1,7 @@
-// Scroll animation disabled
+/**
+ * SCROLL ANIMATION
+ * Animaciones de scroll deshabilitadas por rendimiento
+ */
 
 
 

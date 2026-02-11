@@ -1,7 +1,7 @@
-/* ============================================
-   ESTILOS DE LA PAGINA DE DETALLE DE PRODUCTO - KAMILNOVA
-   Basado en diseño Figma node 109-584
-   ============================================ */
+/* 
+   PÁGINA DE DETALLE DE PRODUCTO
+   Vista detallada de un producto específico
+ */
 
 * {
   margin: 0;
@@ -26,9 +26,10 @@ main.page {
   min-height: calc(100vh - 7rem);
 }
 
-/* ============================================
+/* 
    CONTENEDOR PRINCIPAL
-   ============================================ */
+   Card con información y detalles del producto
+ */
 .product-detail-container {
   background: #c9e9de;
   border-radius: 2rem;
@@ -41,9 +42,10 @@ main.page {
   gap: 2rem;
 }
 
-/* ============================================
-   HEADER DEL PRODUCTO
-   ============================================ */
+/* 
+   ENCABEZADO DEL PRODUCTO
+   Imagen, título, descripción y precio
+ */
 .product-header {
   display: flex;
   gap: 2rem;
@@ -105,9 +107,10 @@ main.page {
   border: 1px solid #033132;
 }
 
-/* ============================================
+/* 
    SECCIONES DE DETALLE
-   ============================================ */
+   Información adicional del producto (especificaciones, beneficios, etc.)
+ */
 .product-details {
   display: flex;
   flex-direction: column;
@@ -150,9 +153,10 @@ main.page {
   margin-bottom: 0.25rem;
 }
 
-/* ============================================
-   ENLACE DE REGRESO
-   ============================================ */
+/* 
+   ENLACE DE RETORNO
+   Botón para volver al catálogo
+ */
 .back-link {
   margin-top: 1rem;
 }
@@ -175,9 +179,10 @@ main.page {
   color: #033132;
 }
 
-/* ============================================
-   RESPONSIVE - TABLET
-   ============================================ */
+/* 
+   RESPONSIVE - TABLET (hasta 768px)
+   Ajustes de layout y espaciado
+ */
 @media only screen and (max-width: 768px) {
   main.page {
     padding-top: 6rem;

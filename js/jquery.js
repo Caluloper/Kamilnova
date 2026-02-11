@@ -1,4 +1,4 @@
-"undefined" == typeof jQuery.migrateMute && (jQuery.migrateMute = !0),
+undefined" == typeof jQuery.migrateMute && (jQuery.migrateMute = !0),
     function (a, b, c) {
         function d(c) {
             var d = b.console;

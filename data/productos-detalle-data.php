@@ -1,8 +1,8 @@
 ﻿<?php
 
 /**
- * Datos detallados de productos - Kamilnova
- * Extraido del diseno Figma - Febrero 2026
+ * CATÁLOGO DETALLADO DE PRODUCTOS
+ * Información completa de cada producto con especificaciones, precios e instrucciones de uso (21 productos)
  */
 
 $productosDetalle = [
@@ -329,7 +329,10 @@ $productosDetalle = [
 ];
 
 /**
- * Obtener producto por slug
+ * Obtener datos de producto por identificador único (slug)
+ *
+ * @param string $slug Identificador único del producto
+ * @return array|null Datos del producto o null si no existe
  */
 function getProductoBySlug($slug)
 {
@@ -338,7 +341,9 @@ function getProductoBySlug($slug)
 }
 
 /**
- * Obtener todos los slugs de productos
+ * Obtener lista de todos los identificadores de productos
+ *
+ * @return array Lista de slugs de productos disponibles
  */
 function getAllProductSlugs()
 {

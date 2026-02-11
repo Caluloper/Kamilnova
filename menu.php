@@ -1,3 +1,9 @@
+<?php
+/**
+ * COMPONENTE DE NAVEGACIÓN
+ * Barra de navegación fija con menú responsivo y botón hamburguesa para dispositivos móviles
+ */
+?>
 <header class="site-header">
     <div class="header-container">
         <input type="checkbox" name="" id="btn-menu">

@@ -1,21 +1,23 @@
-/* ============================================
-   VARIABLES GLOBALES - KAMILNOVA
-   ============================================ */
+/* 
+   VARIABLES Y RESET GLOBALES
+   Define sistema de diseño, variables CSS y estilos base para toda la aplicación
+ */
 
+/* Sistema de color - Paleta principal y secundaria */
 :root {
-  /* Colores principales - Turquesa */
+  /* Colores corporativos - Tonos turquesa */
   --color-turquesa-900: #033132;
   --color-turquesa-700: #055456;
   --color-turquesa-500: #099396;
   --color-turquesa-400: #0cc9cd;
   --color-turquesa-300: #4dd9dc;
 
-  /* Colores - Crema */
+  /* Colores secundarios - Tonos crema/beige */
   --color-crema-50: #fbf8f0;
   --color-crema-100: #f8f2e1;
   --color-crema-200: #f4ebd2;
 
-  /* Colores - Verde */
+  /* Colores de acento - Tonos verde suave */
   --color-verde-200: #c9e9de;
   --color-verde-300: #b8e1d3;
   --color-verde-400: #94d2bd;
@@ -28,17 +30,17 @@
   --color-gris-300: #cccccc;
   --color-texto: #272525;
 
-  /* Sombras */
+  /* Escala de sombras para profundidad visual */
   --sombra-suave: 0 2px 8px rgba(3, 49, 50, 0.08);
   --sombra-media: 0 4px 16px rgba(3, 49, 50, 0.12);
   --sombra-fuerte: 0 8px 32px rgba(3, 49, 50, 0.16);
   --sombra-hover: 0 8px 24px rgba(3, 49, 50, 0.15);
 
-  /* Tipografia */
+  /* Tipografía - Familias de fuentes principales */
   --fuente-principal: "Inter", sans-serif;
   --fuente-alternativa: "Exo 2", sans-serif;
 
-  /* Tamanos de fuente */
+  /* Escala de tamaños de fuente consistente */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -49,7 +51,7 @@
   --text-4xl: 2.25rem;
   --text-5xl: 3rem;
 
-  /* Espaciado */
+  /* Escala de espaciado - Sistema de 8 píxeles */
   --spacing-1: 0.25rem;
   --spacing-2: 0.5rem;
   --spacing-3: 0.75rem;
@@ -61,7 +63,7 @@
   --spacing-12: 3rem;
   --spacing-16: 4rem;
 
-  /* Bordes */
+  /* Radio de borde - Progresión de BorderRadius */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
@@ -69,18 +71,18 @@
   --radius-2xl: 1.5rem;
   --radius-full: 9999px;
 
-  /* Transiciones */
+  /* Duración de transiciones - Mejora UX con movimiento */
   --transition-fast: 150ms ease;
   --transition-normal: 300ms ease;
   --transition-slow: 500ms ease;
 
-  /* Layout */
+  /* Dimensiones clave de layout */
   --header-height: 7rem;
   --max-width: 75rem;
   --container-padding: 1.5rem;
 }
 
-/* Reset mejorado */
+/* Reset CSS universal - Normalización de estilos por defecto del navegador */
 *,
 *::before,
 *::after {
@@ -93,6 +95,7 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Optimización de renderizado y suavizado de fuentes */
 body {
   font-family: "Inter", sans-serif;
   background: var(--color-blanco);
@@ -102,23 +105,26 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Asegurar que las imágenes sean responsivas */
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
+/* Estilo universal para enlaces */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Heredar fuente en botones */
 button {
   font-family: inherit;
   cursor: pointer;
 }
 
-/* Utilidades */
+/* Contenedor responsivo con ancho máximo centralizado */
 .container {
   width: 100%;
   max-width: var(--max-width);
@@ -126,7 +132,7 @@ button {
   padding: 0 var(--container-padding);
 }
 
-/* Animaciones globales */
+/* Animaciones reutilizables - Fundido de entrada */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -136,6 +142,7 @@ button {
   }
 }
 
+/* Animación de deslizamiento suave hacia arriba con fundido */
 @keyframes slideUp {
   from {
     opacity: 0;
@@ -147,6 +154,7 @@ button {
   }
 }
 
+/* Efecto de escala suave para atención visual */
 @keyframes pulse {
   0%,
   100% {

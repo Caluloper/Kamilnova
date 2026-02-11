@@ -14,11 +14,16 @@
     require_once 'data/productos-detalle-data.php';
     require_once 'components/product-detail.php';
 
-    // Obtener slug del producto desde URL
+    /**
+     * Obtener el slug del producto desde los parámetros GET de la URL
+     */
     $slug = isset($_GET['producto']) ? $_GET['producto'] : '';
     $producto = getProductoBySlug($slug);
 
-    // Si no existe el producto, redirigir
+    /**
+     * Validar si el producto existe
+     * Si no existe, redirigir al catálogo de productos
+     */
     if (!$producto) {
         header('Location: productos.php');
         exit;

@@ -1,6 +1,7 @@
-﻿/* ============================================
-   ESTILOS DE LA PAGINA SOBRE NOSOTROS - KAMILNOVA
-   ============================================ */
+﻿/* 
+   PÁGINA SOBRE NOSOTROS
+   Tarjetas de misión, visión, valores con gradiente turquesa
+ */
 
 main.page {
   padding-top: var(--header-height, 7rem);
@@ -17,9 +18,10 @@ main.page {
   );
 }
 
-/* ============================================
-   TARJETAS DE MISION Y VISION
-   ============================================ */
+/* 
+   TARJETAS - MISIÓN, VISIÓN Y VALORES
+   Componentes con diseño consistente y animaciones
+ */
 .about-card {
   background: var(--color-verde-200, #c9e9de);
   border-radius: var(--radius-2xl, 1.5rem);
@@ -74,9 +76,7 @@ main.page {
   line-height: 1.7;
 }
 
-/* ============================================
-   TARJETA DE VALORES
-   ============================================ */
+/* Tarjeta principal de valores con grid de dos columnas */
 .values-card {
   padding: 2.5rem 3.5rem;
 }
@@ -137,9 +137,10 @@ main.page {
   color: var(--color-turquesa-900, #033132);
 }
 
-/* ============================================
-   RESPONSIVE - TABLET
-   ============================================ */
+/* 
+   RESPONSIVE - TABLET (hasta 768px)
+   Ajustes de paddings y tamaños de fuente
+ */
 @media only screen and (max-width: 768px) {
   main.page {
     padding-top: 5rem;
@@ -185,9 +186,10 @@ main.page {
   }
 }
 
-/* ============================================
-   RESPONSIVE - MOBILE
-   ============================================ */
+/* 
+   RESPONSIVE - MOBILE (hasta 480px)
+   Stack vertical y ajustes para pantallas pequeñas
+ */
 @media only screen and (max-width: 480px) {
   main.page {
     padding-top: 4rem;

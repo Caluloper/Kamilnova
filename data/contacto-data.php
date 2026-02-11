@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Datos de contacto - Kamilnova
+ * PÁGINA DE CONTACTO - DATOS
+ * Información de ubicación, teléfonos, email y redes sociales
  */
 
 $contactInfo = [

@@ -1,3 +1,9 @@
+<?php
+/**
+ * PÁGINA DE CONTACTO
+ * Información de contacto, formulario de consultas y ubicación en mapa
+ */
+?>
 <!DOCTYPE html>
 <html lang="es">
 

@@ -1,14 +1,16 @@
-﻿/* ============================================
-   ESTILOS DE LA PAGINA DE PRODUCTOS - KAMILNOVA
-   ============================================ */
+﻿/* 
+   CATALOOGO DE PRODUCTOS
+   Galeria de productos con paginación y sistema responsivo
+ */
 
 main.page {
   padding-top: var(--header-height, 7rem);
 }
 
-/* ============================================
-   TITULO DE SECCION
-   ============================================ */
+/* 
+   TÍTULO DE PÁGINA
+   Encabezado con fondo turquesa
+ */
 .page-title-section {
   background: var(--color-turquesa-500, #099396);
   padding: 1.5rem 1rem;
@@ -22,9 +24,10 @@ main.page {
   letter-spacing: 0.025em;
 }
 
-/* ============================================
-   CATALOGO DE PRODUCTOS
-   ============================================ */
+/* 
+   GALERIA DE PRODUCTOS
+   Grid responsivo que muesta 4 columnas en desktop
+ */
 .products-catalog {
   background: linear-gradient(
     180deg,
@@ -39,7 +42,7 @@ main.page {
   min-height: 40rem;
 }
 
-/* Paginas de productos */
+/* Páginas de producto visibles solo cuando tienen clase active */
 .products-page {
   display: none;
   width: 100%;
@@ -60,9 +63,10 @@ main.page {
   margin: 0 auto;
 }
 
-/* ============================================
+/* 
    TARJETA DE PRODUCTO
-   ============================================ */
+   Componente con imagen, nombre y botón de acción
+ */
 .product-card {
   background: var(--color-crema-100, #f8f2e1);
   border-radius: var(--radius-2xl, 1.5rem);
@@ -133,9 +137,10 @@ main.page {
   transform: translateY(-2px);
 }
 
-/* ============================================
-   PAGINACION
-   ============================================ */
+/* 
+   PAGINACIÓN
+   Controles de navegación entre páginas de productos
+ */
 .pagination {
   display: flex;
   gap: 0.5rem;

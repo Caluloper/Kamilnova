@@ -1,12 +1,12 @@
 <?php
 
 /**
- * Datos de productos - Kamilnova
- * Lista de productos para el catalogo - 21 productos
+ * CATÁLOGO DE PRODUCTOS
+ * Lista de 21 productos organizados en 3 páginas para el sistema de paginación
  */
 
 $productos = [
-    // Pagina 1 (8 productos)
+    /* PÁGINA 1 - 8 productos */
     [
         "nombre" => "Artemia Adulta Congelada",
         "imagen" => "img/productos/artemia-adulta-congelada.png",
@@ -47,7 +47,7 @@ $productos = [
         "imagen" => "img/productos/conchas-mar-trituradas.png",
         "slug" => "conchas-mar-trituradas"
     ],
-    // Pagina 2 (8 productos)
+    /* PÁGINA 2 - 8 productos */
     [
         "nombre" => "Espirulina Microfina",
         "imagen" => "img/productos/espirulina-microfina.png",
@@ -83,7 +83,7 @@ $productos = [
         "imagen" => "img/productos/pasta-artemia-eclosionada.png",
         "slug" => "pasta-artemia-eclosionada"
     ],
-    // Pagina 3 (5 productos)
+    /* PÁGINA 3 - 5 productos */
     [
         "nombre" => "Piedras de Mar Decorativas",
         "imagen" => "img/productos/piedras-mar-decorativas.png",
@@ -111,5 +111,5 @@ $productos = [
     ]
 ];
 
-// Cantidad de productos por pagina
+/* Configuración de paginación */
 $productosPorPagina = 8;

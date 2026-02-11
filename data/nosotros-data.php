@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Datos de la página Sobre Nosotros - Kamilnova
+ * PÁGINA SOBRE NOSOTROS - DATOS
+ * Misión, visión, valores corporativos y definición de la empresa
  */
 
 $mision = [
