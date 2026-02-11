@@ -1,0 +1,243 @@
+﻿/* ============================================
+   ESTILOS DEL HEADER Y NAVEGACION - KAMILNOVA
+   ============================================ */
+
+:root {
+  /* Layout */
+  --header-height: 7rem;
+  --max-width: 75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* HEADER PRINCIPAL */
+header,
+header.site-header {
+  width: 100%;
+  font-family: inherit;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: var(--color-turquesa-900, #033132);
+  height: var(--header-height);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 var(--spacing-4, 1rem);
+  transition: all var(--transition-normal, 300ms ease);
+  box-shadow: 0 2px 20px rgba(3, 49, 50, 0.15);
+}
+
+.header-container {
+  width: 100%;
+  max-width: var(--max-width);
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  margin-left: -5rem;
+}
+
+/* BOTON HAMBURGUESA */
+header label,
+header .btn-menu {
+  display: none;
+  padding: 0.5rem;
+  color: var(--color-crema-50, #fbf8f0);
+  cursor: pointer;
+  font-size: 1.5rem;
+  order: -1;
+  transition: transform var(--transition-fast, 150ms ease);
+}
+
+header label:hover {
+  transform: scale(1.1);
+}
+
+header label i {
+  font-size: 1.5rem;
+}
+
+#btn-menu {
+  display: none;
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  transition: transform var(--transition-normal, 300ms ease);
+}
+
+.logo:hover {
+  transform: scale(1.03);
+}
+
+header .logo img {
+  height: 5.5rem;
+  width: auto;
+  object-fit: contain;
+}
+
+/* MENU DE NAVEGACION */
+.menu {
+  display: flex;
+  align-items: center;
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4.5rem;
+}
+
+.menu li {
+  display: flex;
+  align-items: center;
+}
+
+.menu li a {
+  display: block;
+  color: var(--color-crema-50, #fbf8f0);
+  text-decoration: none;
+  font-size: var(--text-lg, 1.125rem);
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  transition: all var(--transition-normal, 300ms ease);
+  white-space: nowrap;
+  position: relative;
+}
+
+.menu li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--color-turquesa-400, #0cc9cd);
+  transition: width var(--transition-normal, 300ms ease);
+}
+
+.menu li a:hover {
+  color: var(--color-turquesa-400, #0cc9cd);
+}
+
+.menu li a:hover::after {
+  width: 100%;
+}
+
+/* Estado activo */
+.menu li a.active {
+  color: var(--color-turquesa-400, #0cc9cd);
+}
+
+.menu li a.active::after {
+  width: 100%;
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media only screen and (max-width: 768px) {
+  :root {
+    --header-height: 4rem;
+  }
+
+  .header-container {
+    justify-content: space-between;
+    margin-left: 0;
+    padding: 0 1rem;
+  }
+
+  header label,
+  header .btn-menu {
+    display: block;
+  }
+
+  header .logo img {
+    height: 2.75rem;
+    width: auto;
+  }
+
+  .menu {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--header-height));
+    background: var(--color-turquesa-900, #033132);
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 1.5rem;
+    transform: translateX(-100%);
+    transition: transform var(--transition-normal, 300ms ease);
+    z-index: 999;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+  }
+
+  .menu li {
+    width: 100%;
+    border-bottom: 1px solid rgba(251, 248, 240, 0.1);
+  }
+
+  .menu li a {
+    font-size: 1.1rem;
+    padding: 1rem;
+    width: 100%;
+  }
+
+  .menu li a::after {
+    display: none;
+  }
+
+  .menu li a:hover {
+    background: rgba(12, 201, 205, 0.1);
+    padding-left: 1.5rem;
+  }
+
+  #btn-menu:checked ~ .menu {
+    transform: translateX(0);
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE
+   ============================================ */
+@media only screen and (max-width: 480px) {
+  :root {
+    --header-height: 3.5rem;
+  }
+
+  header .logo img {
+    height: 2.25rem;
+    width: auto;
+  }
+
+  .menu {
+    padding: 1rem;
+  }
+
+  .menu li a {
+    font-size: 1rem;
+    padding: 0.85rem;
+  }
+
+  .menu li a:hover {
+    padding-left: 1.25rem;
+  }
+}
