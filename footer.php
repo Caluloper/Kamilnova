@@ -5,8 +5,10 @@
             <div class="footer-direccion">
                 <p><i class="fas fa-map-marker-alt"></i> Dirección:</p>
                 <div class="footer-lines">
-                    <span>COOP. LAS ROCAS MZ489 S6</span>
-                    <span>Guayaquil, Guayas, EC</span>
+                    <span>Edificio River Plaza Oficina 603</span>
+                    <span>Daule, Guayas, EC</span>
+                    <span>Vergeles MZ84 V36</span>
+                    <span>Guayaquil, Guayas, EC</span> 
                 </div>
             </div>
             <div class="footer-telefonos">
@@ -14,7 +16,7 @@
                 <div class="footer-lines">
                     <span>(+593) 984580209</span>
                     <span>(+593) 999430808</span>
-                    <span>(+593) 98 018 7097</span>
+                    <span>(+593) 980187097</span>
                 </div>
             </div>
             <div class="footer-email">
@@ -25,19 +27,19 @@
                 </div>
             </div>
             <div class="footer-redes">
-                <a target="_blank" href="https://wa.me/593984580209?text=Hola, necesito información.">
+                <a target="_blank" href="https://wa.me/593980187097?text=Hola, necesito información.">
                     <img src="img/icon/whatsapp.png" alt="WhatsApp">
                 </a>
-                <a target="_blank" href="https://www.instagram.com/kamilnovasa/">
+                <a target="_blank" href="https://www.instagram.com/artquarium_ec/">
                     <img src="img/icon/instagram.png" alt="Instagram">
                 </a>
-                <a target="_blank" href="https://www.facebook.com/kamilnova.sa">
+                <a target="_blank" href="https://www.facebook.com/profile.php?id=100083634542952&locale=es_LA">
                     <img src="img/icon/facebook.png" alt="Facebook">
                 </a>
             </div>
         </div>
     </div>
     <div class="footer-derechos">
-        <p>© Kamilnova</p>
+        <p>© Artquarium</p>
     </div>
 </footer>

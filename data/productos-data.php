@@ -103,11 +103,6 @@ $productos = [
         "nombre" => "Sal en Grano Tipo E, Para Eclosion",
         "imagen" => "img/productos/sal-grano-eclosion.png",
         "slug" => "sal-grano-eclosion"
-    ],
-    [
-        "nombre" => "Camaron en Agua y Sal",
-        "imagen" => "img/productos/camaron-agua-sal.png",
-        "slug" => "camaron-agua-sal"
     ]
 ];
 
