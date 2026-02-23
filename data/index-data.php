@@ -6,7 +6,7 @@
  */
 
 $heroData = [
-    'imagen' => 'https://www.figma.com/api/mcp/asset/519964bb-8762-44b9-aea9-40566965293d',
+    'imagen' => 'img/inicio/peces_inicio.png',
     'titulo' => 'Nutrición especializada<br>para peces felices y<br>saludables'
 ];
 
@@ -18,14 +18,14 @@ $aboutData = [
 $productosDestacados = [
     [
         'nombre' => 'Artemia de Alta Eclosión',
-        'imagen' => 'https://www.figma.com/api/mcp/asset/d13dd5d4-004c-4b94-a0b6-33b4bbd94086'
+        'imagen' => 'img/productos/artemia-alta-eclosion.png'
     ],
     [
         'nombre' => 'Artemia Descapsulada en Conserva',
-        'imagen' => 'https://www.figma.com/api/mcp/asset/f1b106ab-ee5b-4062-870b-4089cf675d70'
+        'imagen' => 'img/productos/artemia-descapsulada-conserva.png'
     ],
     [
         'nombre' => 'Artemia Descapsulada',
-        'imagen' => 'https://www.figma.com/api/mcp/asset/1dff2ad6-bf54-474c-a218-6b9c07c605fb'
+        'imagen' => 'img/productos/artemia-descapsulada.png'
     ],
 ];
