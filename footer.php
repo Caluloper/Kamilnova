@@ -1,6 +1,7 @@
 ﻿<footer class="site-footer">
     <div class="footer-bar"></div>
     <div class="footer-container">
+        <p class="footer-tagline">Tecnologia y confianza para ecosistemas acuaticos excepcionales.</p>
         <div class="footer-container-datos">
             <div class="footer-direccion">
                 <p><i class="fas fa-map-marker-alt"></i> Dirección:</p>
@@ -26,14 +27,17 @@
                     <span>kamilnova03@gmail.com</span>
                 </div>
             </div>
+        </div>
+        <div class="footer-redes-wrap">
+            <span class="footer-redes-title">Siguenos</span>
             <div class="footer-redes">
-                <a target="_blank" href="https://wa.me/593980187097?text=Hola, necesito información.">
+                <a target="_blank" rel="noopener noreferrer" href="https://wa.me/593980187097?text=Hola, necesito información.">
                     <img src="img/icon/whatsapp.png" alt="WhatsApp">
                 </a>
-                <a target="_blank" href="https://www.instagram.com/artquarium_ec/">
+                <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/artquarium_ec/">
                     <img src="img/icon/instagram.png" alt="Instagram">
                 </a>
-                <a target="_blank" href="https://www.facebook.com/profile.php?id=100083634542952&locale=es_LA">
+                <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=100083634542952&locale=es_LA">
                     <img src="img/icon/facebook.png" alt="Facebook">
                 </a>
             </div>

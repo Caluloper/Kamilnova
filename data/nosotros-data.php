@@ -18,22 +18,22 @@ $vision = [
 $valores = [
     [
         'nombre' => 'Responsabilidad',
-        'icono' => 'https://www.figma.com/api/mcp/asset/49e1e46e-0b1d-4035-b9c0-c129d75030ae'
+        'icono' => 'img/icon/responsabilidad.png'
     ],
     [
         'nombre' => 'Trabajo en equipo',
-        'icono' => 'https://www.figma.com/api/mcp/asset/d63e82f9-95d4-4a7a-8d14-a9396e8ce144'
+        'icono' => 'img/icon/trabajo-equipo.png'
     ],
     [
         'nombre' => 'Excelencia',
-        'icono' => 'https://www.figma.com/api/mcp/asset/b8993f9f-a3d9-4043-88e2-531790850342'
+        'icono' => 'img/icon/excelencia.png'
     ],
     [
         'nombre' => 'Innovación',
-        'icono' => 'https://www.figma.com/api/mcp/asset/64c9262f-f731-4c14-a624-38da12f051f8'
+        'icono' => 'img/icon/innovacion.png'
     ],
     [
         'nombre' => 'Competitividad',
-        'icono' => 'https://www.figma.com/api/mcp/asset/42a8aa32-f874-4a11-a67f-0d01bf6d8c48'
+        'icono' => 'img/icon/competitividad.png'
     ],
 ];

@@ -22,14 +22,25 @@ header.site-header {
   top: 0;
   left: 0;
   z-index: 1000;
-  background: var(--color-turquesa-900, #033132);
+  background: linear-gradient(145deg, #2b3a8c 0%, #3f47a6 100%);
   height: var(--header-height);
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 0 var(--spacing-4, 1rem);
+  overflow: visible;
   transition: all var(--transition-normal, 300ms ease);
-  box-shadow: 0 2px 20px rgba(3, 49, 50, 0.15);
+  box-shadow: 0 4px 18px rgba(10, 17, 56, 0.22);
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+}
+
+header.is-scrolled,
+header.site-header.is-scrolled {
+  background: linear-gradient(145deg, rgba(43, 58, 140, 0.9) 0%, rgba(63, 71, 166, 0.9) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(10, 17, 56, 0.28);
 }
 
 .header-container {
@@ -40,7 +51,7 @@ header.site-header {
   justify-content: center;
   align-items: center;
   gap: 4rem;
-  margin-left: -5rem;
+  margin-left: -7rem;
 }
 
 /* Botón hamburguesa - Visible en dispositivos móviles */
@@ -71,23 +82,48 @@ header label i {
 .logo {
   display: flex;
   align-items: center;
-  transition: transform var(--transition-normal, 300ms ease);
+  justify-content: center;
+  position: relative;
+  background: transparent;
+  border-radius: 50%;
+  width: 7.8rem;
+  height: 7.8rem;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  box-shadow:
+    0 10px 32px rgba(10, 17, 56, 0.36),
+    0 3px 10px rgba(10, 17, 56, 0.2);
+  transform: translateY(0.4rem) translateX(-1.5rem);
+  z-index: 1;
+  transition: transform var(--transition-normal, 300ms ease),
+    box-shadow var(--transition-normal, 300ms ease);
+}
+
+.logo::before {
+  content: none;
 }
 
 .logo:hover {
-  transform: scale(1.03);
+  transform: translateY(0.2rem) translateX(-1.5rem);
+  box-shadow:
+    0 16px 40px rgba(10, 17, 56, 0.42),
+    0 4px 12px rgba(10, 17, 56, 0.24);
 }
 
 header .logo img {
-  height: 5.5rem;
+  height: 67%;
   width: auto;
   object-fit: contain;
+  transform: scale(1.18);
+  transform-origin: center;
 }
 
 /* Menú de navegación principal */
 .menu {
   display: flex;
   align-items: center;
+  margin-left: 3rem;
 }
 
 .menu ul {
@@ -114,6 +150,7 @@ header .logo img {
   transition: all var(--transition-normal, 300ms ease);
   white-space: nowrap;
   position: relative;
+  border-radius: var(--radius-md, 0.5rem);
 }
 
 .menu li a::after {
@@ -124,12 +161,13 @@ header .logo img {
   transform: translateX(-50%);
   width: 0;
   height: 2px;
-  background: var(--color-turquesa-400, #0cc9cd);
+  background: var(--color-accent, #5a3fa3);
   transition: width var(--transition-normal, 300ms ease);
 }
 
 .menu li a:hover {
-  color: var(--color-turquesa-400, #0cc9cd);
+  color: var(--color-crema-50, #f7f9fa);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .menu li a:hover::after {
@@ -138,7 +176,7 @@ header .logo img {
 
 /* Estado activo del enlace de navegación */
 .menu li a.active {
-  color: var(--color-turquesa-400, #0cc9cd);
+  color: var(--color-crema-50, #f7f9fa);
 }
 
 .menu li a.active::after {
@@ -166,8 +204,21 @@ header .logo img {
   }
 
   header .logo img {
-    height: 2.75rem;
+    height: 60%;
     width: auto;
+    transform: scale(1.15);
+  }
+
+  .logo {
+    border-radius: 50%;
+    width: 4.1rem;
+    height: 4.1rem;
+    padding: 0;
+    transform: translateY(0.5rem);
+  }
+
+  .logo:hover {
+    transform: translateY(0.3rem);
   }
 
   .menu {
@@ -176,7 +227,7 @@ header .logo img {
     left: 0;
     width: 100%;
     height: calc(100vh - var(--header-height));
-    background: var(--color-turquesa-900, #033132);
+    background: var(--color-primary, #2b3a8c);
     flex-direction: column;
     justify-content: flex-start;
     padding: 1.5rem;
@@ -208,7 +259,7 @@ header .logo img {
   }
 
   .menu li a:hover {
-    background: rgba(12, 201, 205, 0.1);
+    background: rgba(90, 63, 163, 0.14);
     padding-left: 1.5rem;
   }
 
@@ -226,8 +277,21 @@ header .logo img {
   }
 
   header .logo img {
-    height: 2.25rem;
+    height: 58%;
     width: auto;
+    transform: scale(1.12);
+  }
+
+  .logo {
+    border-radius: 50%;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    transform: translateY(0.4rem);
+  }
+
+  .logo:hover {
+    transform: translateY(0.25rem);
   }
 
   .menu {
