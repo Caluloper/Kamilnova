@@ -4,7 +4,10 @@
  * Valida y procesa datos del formulario de contacto enviados por los usuarios
  */
 
-if (isset($_POST['producto'])) {
+$errores = [];
+$sent = false;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     /* Obtener datos del formulario y sanitizar */
     $nombre = isset($_POST['nombre']) ? trim($_POST['nombre']) : '';
     $correo = isset($_POST['correo']) ? trim($_POST['correo']) : '';
@@ -12,14 +15,13 @@ if (isset($_POST['producto'])) {
     $mensaje = isset($_POST['mensaje']) ? trim($_POST['mensaje']) : '';
     
     $confirmar = 0;
-    $errores = [];
 
     /* Validar nombre */
     if (empty($nombre)) {
         $errores[] = "El campo nombre no puede estar vacío";
         $confirmar++;
     } else {
-        $string_exp = "/^[A-Za-z .'-]+$/";
+        $string_exp = "/^[\p{L}\p{M} .'’-]+$/u";
         if (!preg_match($string_exp, $nombre)) {
             $errores[] = "El nombre contiene caracteres no válidos: <strong>" . htmlspecialchars($nombre) . "</strong>";
             $confirmar++;
@@ -31,22 +33,16 @@ if (isset($_POST['producto'])) {
         $errores[] = "El campo correo no puede estar vacío";
         $confirmar++;
     } else {
-        $email_exp = '/^[A-Za-z0-9._%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4}$/';
-        if (!preg_match($email_exp, $correo)) {
+        if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
             $errores[] = "El correo no es válido: <strong>" . htmlspecialchars($correo) . "</strong>";
             $confirmar++;
         }
     }
 
     /* Validar teléfono */
-    if (empty($telefono)) {
-        $errores[] = "Debe agregar un número de teléfono";
+    if ($telefono !== '' && !preg_match('/^[0-9 ()+.-]{7,20}$/', $telefono)) {
+        $errores[] = "El teléfono no es válido: <strong>" . htmlspecialchars($telefono) . "</strong>";
         $confirmar++;
-    } else {
-        if (!is_numeric($telefono)) {
-            $errores[] = "El teléfono debe contener solo números: <strong>" . htmlspecialchars($telefono) . "</strong>";
-            $confirmar++;
-        }
     }
 
     /* Validar mensaje */
@@ -74,7 +70,7 @@ if (isset($_POST['producto'])) {
                          $mensaje_seguro . "\n";
 
         /* Headers de seguridad para el email */
-        $headers = "From: " . $correo_seguro . "\r\n";
+        $headers = "From: Kamilnova <gerencia@kamilnova.com>\r\n";
         $headers .= "Reply-To: " . $correo_seguro . "\r\n";
         $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
         $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
@@ -82,15 +78,12 @@ if (isset($_POST['producto'])) {
 
         /* Enviar email */
         if (mail($destino, $asunto, $cuerpo_mensaje, $headers)) {
-            echo '<script type="text/javascript">alert("Gracias por contactarnos. Tu mensaje ha sido enviado correctamente.");</script>';
+            $sent = true;
         } else {
-            echo '<script type="text/javascript">alert("Error al enviar el email. Por favor, intenta de nuevo más tarde.");</script>';
+            $errores[] = "No pudimos enviar tu mensaje. Intenta de nuevo o escríbenos por WhatsApp.";
             $confirmar++;
-        }
-    } else {
-        /* Mostrar errores en la página */
-        foreach ($errores as $error) {
-            echo "<label class='errores'>* " . $error . "<br /></label>";
         }
     }
 }
+
+require 'contactos.php';

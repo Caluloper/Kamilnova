@@ -124,6 +124,23 @@ main.page {
   margin-bottom: 1.75rem;
 }
 
+.form-notice {
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md, 0.5rem);
+  font-size: 0.95rem;
+}
+
+.form-success {
+  background: var(--color-verde-200, #c9e9de);
+  color: var(--color-turquesa-900, #033132);
+}
+
+.form-error {
+  background: #fde8e6;
+  color: #8a1c12;
+}
+
 .form-group {
   margin-bottom: 1.25rem;
 }
