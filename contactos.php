@@ -27,6 +27,8 @@
     require_once 'menu.php';
     require_once 'data/contacto-data.php';
     require_once 'components/contact-info.php';
+    $previousInput = ($sent ?? false) ? [] : $_POST;
+    $previousValue = fn($field) => htmlspecialchars(is_string($previousInput[$field] ?? null) ? $previousInput[$field] : '');
     ?>
 
     <main class="page">
@@ -42,22 +44,28 @@
 
                 <div class="contact-form">
                     <h2>Envíanos un mensaje</h2>
+                    <?php if ($sent ?? false): ?>
+                        <p class="form-notice form-success" role="status">Gracias por contactarnos. Tu mensaje fue enviado.</p>
+                    <?php endif; ?>
+                    <?php foreach ($errores ?? [] as $error): ?>
+                        <p class="form-notice form-error" role="alert"><?= $error ?></p>
+                    <?php endforeach; ?>
                     <form action="form-contacto.php" method="POST">
                         <div class="form-group">
                             <label for="nombre">Nombre completo</label>
-                            <input type="text" id="nombre" name="nombre" required>
+                            <input type="text" id="nombre" name="nombre" value="<?= $previousValue('nombre') ?>" required>
                         </div>
                         <div class="form-group">
                             <label for="email">Correo electrónico</label>
-                            <input type="email" id="email" name="correo" required>
+                            <input type="email" id="email" name="correo" value="<?= $previousValue('correo') ?>" required>
                         </div>
                         <div class="form-group">
                             <label for="telefono">Teléfono</label>
-                            <input type="tel" id="telefono" name="telefono">
+                            <input type="tel" id="telefono" name="telefono" value="<?= $previousValue('telefono') ?>">
                         </div>
                         <div class="form-group">
                             <label for="mensaje">Mensaje</label>
-                            <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+                            <textarea id="mensaje" name="mensaje" rows="4" required><?= $previousValue('mensaje') ?></textarea>
                         </div>
                         <button type="submit" class="btn">Enviar mensaje</button>
                     </form>
